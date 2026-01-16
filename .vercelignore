@@ -1,0 +1,11 @@
+node_modules
+.git
+.vscode
+.idea
+*.log
+.DS_Store
+Thumbs.db
+*.md
+!README.md
+demo.html
+test-deployment.html

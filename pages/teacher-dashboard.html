@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard - Appointment System</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <nav class="navbar">
+                <div class="logo">
+                    <h1>📚 Teacher Dashboard</h1>
+                </div>
+                <div class="nav-links">
+                    <span id="teacherName" style="color: white; margin-right: 1rem;"></span>
+                    <a href="#" id="logoutBtn">Logout</a>
+                </div>
+            </nav>
+        </header>
+
+        <main style="padding: 2rem;">
+            <div id="alertContainer"></div>
+
+            <!-- Tab Navigation -->
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="appointments">My Appointments</button>
+                <button class="tab-btn" data-tab="messages">Messages</button>
+                <button class="tab-btn" data-tab="profile">Profile</button>
+            </div>
+
+            <!-- Appointments Tab -->
+            <div id="appointmentsTab" class="tab-content active">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Appointment Requests</h2>
+                    </div>
+
+                    <!-- Filter buttons -->
+                    <div style="margin-bottom: 1rem;">
+                        <button class="btn btn-secondary" onclick="filterAppointments('all')">All</button>
+                        <button class="btn btn-secondary" onclick="filterAppointments('pending')">Pending</button>
+                        <button class="btn btn-secondary" onclick="filterAppointments('approved')">Approved</button>
+                        <button class="btn btn-secondary" onclick="filterAppointments('completed')">Completed</button>
+                        <button class="btn btn-secondary" onclick="filterAppointments('cancelled')">Cancelled</button>
+                    </div>
+
+                    <div class="table-container">
+                        <table id="appointmentsTable">
+                            <thead>
+                                <tr>
+                                    <th>Student Name</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Purpose</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="appointmentsBody">
+                                <tr>
+                                    <td colspan="6" class="text-center">Loading...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Messages Tab -->
+            <div id="messagesTab" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Student Messages</h2>
+                    </div>
+                    <div id="messagesContainer">
+                        <p class="text-center">Loading messages...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Tab -->
+            <div id="profileTab" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>My Profile</h2>
+                    </div>
+                    <div id="profileContainer">
+                        <p class="text-center">Loading profile...</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Cancellation Reason Modal -->
+    <div id="cancelModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCancelModal()">&times;</span>
+            <h2>Cancel Appointment</h2>
+            <form id="cancelForm">
+                <input type="hidden" id="cancelAppointmentId">
+                <div class="form-group">
+                    <label for="cancelReason">Reason for Cancellation:</label>
+                    <textarea id="cancelReason" required rows="4" 
+                              placeholder="Please provide a reason for cancelling this appointment"></textarea>
+                </div>
+                <div class="flex gap-1">
+                    <button type="submit" class="btn btn-danger">Cancel Appointment</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeCancelModal()">Close</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script defer src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+    <!-- Application Scripts -->
+    <script defer src="../js/utils/init.js"></script>
+    <script defer src="../js/config/firebase-config.js"></script>
+    <script defer src="../js/utils/logger.js"></script>
+    <script defer src="../js/services/auth-service.js"></script>
+    <script defer src="../js/services/teacher-service.js"></script>
+    <script defer src="../js/pages/teacher-dashboard.js"></script>
+</body>
+</html>

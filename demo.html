@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocalStorage Demo - Appointment System</title>
+    <link rel="stylesheet" href="./css/styles.css">
+    <style>
+        .demo-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+        }
+        .demo-section {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .demo-section h2 {
+            color: #6366f1;
+            margin-bottom: 1rem;
+        }
+        .info-box {
+            background: #f0f9ff;
+            border-left: 4px solid #3b82f6;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        .success-box {
+            background: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        .warning-box {
+            background: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        .storage-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .stat-card {
+            background: #f9fafb;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .stat-card h3 {
+            font-size: 2rem;
+            color: #6366f1;
+            margin: 0;
+        }
+        .stat-card p {
+            margin: 0.5rem 0 0 0;
+            color: #666;
+        }
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+        }
+        pre {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <nav class="navbar">
+                <div class="logo">
+                    <h1>📚 LocalStorage Demo</h1>
+                </div>
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="pages/login.html">Login</a>
+                </div>
+            </nav>
+        </header>
+
+        <main class="demo-container">
+            <!-- Introduction -->
+            <div class="demo-section">
+                <h2>🎉 Welcome to LocalStorage Version!</h2>
+                <div class="success-box">
+                    <h3>✅ No Firebase Required!</h3>
+                    <p>This application now runs entirely in your browser using localStorage. No backend, no database setup, no configuration needed!</p>
+                </div>
+                
+                <div class="info-box">
+                    <h3>📌 Key Benefits:</h3>
+                    <ul>
+                        <li><strong>No Setup:</strong> Works instantly without any configuration</li>
+                        <li><strong>Offline First:</strong> All data stored locally in your browser</li>
+                        <li><strong>No Costs:</strong> No Firebase bills or database costs</li>
+                        <li><strong>Privacy:</strong> Your data never leaves your computer</li>
+                        <li><strong>Fast:</strong> Instant response with no network latency</li>
+                    </ul>
+                </div>
+
+                <div class="warning-box">
+                    <h3>⚠️ Important Notes:</h3>
+                    <ul>
+                        <li>Data is stored per browser (Chrome, Firefox, etc.)</li>
+                        <li>Clearing browser data will delete all information</li>
+                        <li>Data is NOT shared between different browsers or devices</li>
+                        <li>Maximum storage limit: ~5-10MB (varies by browser)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Default Credentials -->
+            <div class="demo-section">
+                <h2>🔑 Default Login Credentials</h2>
+                <div class="storage-info">
+                    <div class="stat-card">
+                        <h3>👨‍💼 Admin</h3>
+                        <p><strong>Email:</strong> admin@test.com</p>
+                        <p><strong>Password:</strong> Admin@123</p>
+                        <a href="pages/login.html?role=admin" class="btn btn-primary" style="margin-top: 1rem; display: inline-block;">Login as Admin</a>
+                    </div>
+                </div>
+                <p><em>Note: Create teachers and students through the application interface</em></p>
+            </div>
+
+            <!-- Storage Status -->
+            <div class="demo-section">
+                <h2>💾 Storage Status</h2>
+                <div id="storageStats" class="storage-info">
+                    <div class="stat-card">
+                        <h3 id="userCount">0</h3>
+                        <p>Total Users</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="teacherCount">0</h3>
+                        <p>Teachers</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="studentCount">0</h3>
+                        <p>Students</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="appointmentCount">0</h3>
+                        <p>Appointments</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="messageCount">0</h3>
+                        <p>Messages</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="storageSize">0 KB</h3>
+                        <p>Storage Used</p>
+                    </div>
+                </div>
+                
+                <div class="btn-group">
+                    <button onclick="refreshStats()" class="btn btn-primary">🔄 Refresh Stats</button>
+                    <button onclick="exportData()" class="btn btn-secondary">📥 Export Data</button>
+                    <button onclick="importDataPrompt()" class="btn btn-secondary">📤 Import Data</button>
+                    <button onclick="clearAllData()" class="btn btn-danger">🗑️ Clear All Data</button>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="demo-section">
+                <h2>⚡ Quick Actions</h2>
+                <div class="btn-group">
+                    <a href="pages/login.html?role=admin" class="btn btn-primary">Admin Dashboard</a>
+                    <a href="pages/login.html?role=teacher" class="btn btn-primary">Teacher Dashboard</a>
+                    <a href="pages/login.html?role=student" class="btn btn-primary">Student Dashboard</a>
+                    <a href="pages/student-register.html" class="btn btn-secondary">Register as Student</a>
+                </div>
+            </div>
+
+            <!-- Data Preview -->
+            <div class="demo-section">
+                <h2>📊 Data Preview</h2>
+                <div class="btn-group">
+                    <button onclick="showData('users')" class="btn btn-secondary">View Users</button>
+                    <button onclick="showData('appointments')" class="btn btn-secondary">View Appointments</button>
+                    <button onclick="showData('messages')" class="btn btn-secondary">View Messages</button>
+                    <button onclick="showData('logs')" class="btn btn-secondary">View Logs</button>
+                </div>
+                <pre id="dataPreview" style="max-height: 400px; overflow-y: auto;">Select a data type above to preview</pre>
+            </div>
+
+            <!-- How It Works -->
+            <div class="demo-section">
+                <h2>🔧 How It Works</h2>
+                <div class="info-box">
+                    <h3>Technical Details:</h3>
+                    <ol>
+                        <li><strong>Storage Layer:</strong> Uses browser's localStorage API (5-10MB limit)</li>
+                        <li><strong>Data Structure:</strong> JSON-based storage for users, appointments, messages, and logs</li>
+                        <li><strong>Authentication:</strong> Simple password hashing with btoa() (demo purposes)</li>
+                        <li><strong>Sessions:</strong> Current user stored in sessionStorage</li>
+                        <li><strong>Real-time:</strong> Page refresh required to see updates</li>
+                    </ol>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- LocalStorage Services -->
+    <script src="./js/services/local-storage-service.js"></script>
+    <script>
+        // Initialize stats on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            refreshStats();
+        });
+
+        function refreshStats() {
+            const stats = localStorageService.getStatistics();
+            const size = localStorageService.getStorageSize();
+            
+            document.getElementById('userCount').textContent = stats.totalStudents + stats.totalTeachers + 1; // +1 for admin
+            document.getElementById('teacherCount').textContent = stats.totalTeachers;
+            document.getElementById('studentCount').textContent = stats.totalStudents;
+            document.getElementById('appointmentCount').textContent = stats.totalAppointments;
+            document.getElementById('messageCount').textContent = localStorageService.getMessages().length;
+            document.getElementById('storageSize').textContent = size.kilobytes + ' KB';
+        }
+
+        function exportData() {
+            const data = localStorageService.exportData();
+            const json = JSON.stringify(data, null, 2);
+            const blob = new Blob([json], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `appointment-system-backup-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            alert('✅ Data exported successfully!');
+        }
+
+        function importDataPrompt() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'application/json';
+            input.onchange = function(e) {
+                const file = e.target.files[0];
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    try {
+                        const data = JSON.parse(event.target.result);
+                        localStorageService.importData(data);
+                        alert('✅ Data imported successfully!');
+                        refreshStats();
+                    } catch (error) {
+                        alert('❌ Failed to import data: ' + error.message);
+                    }
+                };
+                reader.readAsText(file);
+            };
+            input.click();
+        }
+
+        function clearAllData() {
+            if (confirm('⚠️ Are you sure you want to delete ALL data? This cannot be undone!')) {
+                if (confirm('🚨 FINAL WARNING: This will delete all users, appointments, and messages. Continue?')) {
+                    localStorageService.clearAllData();
+                    alert('✅ All data cleared. Default admin recreated.');
+                    refreshStats();
+                    showData('users');
+                }
+            }
+        }
+
+        function showData(type) {
+            const preview = document.getElementById('dataPreview');
+            let data;
+            
+            switch(type) {
+                case 'users':
+                    data = localStorageService.getUsers().map(u => ({
+                        name: u.name,
+                        email: u.email,
+                        role: u.role,
+                        approved: u.approved
+                    }));
+                    break;
+                case 'appointments':
+                    data = localStorageService.getAppointments();
+                    break;
+                case 'messages':
+                    data = localStorageService.getMessages();
+                    break;
+                case 'logs':
+                    data = localStorageService.getLogs().slice(-50); // Last 50 logs
+                    break;
+                default:
+                    data = [];
+            }
+            
+            preview.textContent = JSON.stringify(data, null, 2);
+        }
+    </script>
+</body>
+</html>

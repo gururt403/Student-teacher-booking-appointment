@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Appointment System</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <nav class="navbar">
+                <div class="logo">
+                    <h1>📚 Admin Dashboard</h1>
+                </div>
+                <div class="nav-links">
+                    <span id="adminName" style="color: white; margin-right: 1rem;"></span>
+                    <a href="#" id="logoutBtn">Logout</a>
+                </div>
+            </nav>
+        </header>
+
+        <main style="padding: 2rem;">
+            <div id="alertContainer"></div>
+
+            <!-- Dashboard Statistics -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Students</h3>
+                    <p class="stat-number" id="totalStudents">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Teachers</h3>
+                    <p class="stat-number" id="totalTeachers">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Appointments</h3>
+                    <p class="stat-number" id="totalAppointments">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Pending Approvals</h3>
+                    <p class="stat-number" id="pendingApprovals">0</p>
+                </div>
+            </div>
+
+            <!-- Tab Navigation -->
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="pending">Pending Approvals</button>
+                <button class="tab-btn" data-tab="teachers">Manage Teachers</button>
+                <button class="tab-btn" data-tab="addTeacher">Add Teacher</button>
+            </div>
+
+            <!-- Pending Approvals Tab -->
+            <div id="pendingTab" class="tab-content active">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Pending Student Registrations</h2>
+                    </div>
+                    <div class="table-container">
+                        <table id="pendingStudentsTable">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Student ID</th>
+                                    <th>Email</th>
+                                    <th>Department</th>
+                                    <th>Phone</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pendingStudentsBody">
+                                <tr>
+                                    <td colspan="6" class="text-center">Loading...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manage Teachers Tab -->
+            <div id="teachersTab" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>All Teachers</h2>
+                    </div>
+                    <div class="table-container">
+                        <table id="teachersTable">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Department</th>
+                                    <th>Subject</th>
+                                    <th>Phone</th>
+                                    <th>Office</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="teachersBody">
+                                <tr>
+                                    <td colspan="7" class="text-center">Loading...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Teacher Tab -->
+            <div id="addTeacherTab" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Add New Teacher</h2>
+                    </div>
+                    <form id="addTeacherForm">
+                        <div class="form-group">
+                            <label for="teacherName">Full Name:</label>
+                            <input type="text" id="teacherName" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="teacherEmail">Email:</label>
+                            <input type="email" id="teacherEmail" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="teacherPassword">Password:</label>
+                            <input type="password" id="teacherPassword" required minlength="6">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="teacherDepartment">Department:</label>
+                            <select id="teacherDepartment" required>
+                                <option value="">Select Department</option>
+                                <option value="Computer Science">Computer Science</option>
+                                <option value="Information Technology">Information Technology</option>
+                                <option value="Electronics">Electronics</option>
+                                <option value="Mechanical">Mechanical</option>
+                                <option value="Civil">Civil</option>
+                                <option value="Electrical">Electrical</option>
+                                <option value="Mathematics">Mathematics</option>
+                                <option value="Physics">Physics</option>
+                                <option value="Chemistry">Chemistry</option>
+                                <option value="Business">Business</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="teacherSubject">Subject:</label>
+                            <input type="text" id="teacherSubject" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="teacherQualification">Qualification:</label>
+                            <input type="text" id="teacherQualification" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="teacherPhone">Phone Number:</label>
+                            <input type="tel" id="teacherPhone" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="teacherOffice">Office Location:</label>
+                            <input type="text" id="teacherOffice" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Add Teacher</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Edit Teacher Modal -->
+    <div id="editTeacherModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Edit Teacher</h2>
+            <form id="editTeacherForm">
+                <input type="hidden" id="editTeacherId">
+                
+                <div class="form-group">
+                    <label for="editTeacherName">Full Name:</label>
+                    <input type="text" id="editTeacherName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="editTeacherDepartment">Department:</label>
+                    <select id="editTeacherDepartment" required>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Information Technology">Information Technology</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Mechanical">Mechanical</option>
+                        <option value="Civil">Civil</option>
+                        <option value="Electrical">Electrical</option>
+                        <option value="Mathematics">Mathematics</option>
+                        <option value="Physics">Physics</option>
+                        <option value="Chemistry">Chemistry</option>
+                        <option value="Business">Business</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="editTeacherSubject">Subject:</label>
+                    <input type="text" id="editTeacherSubject" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="editTeacherQualification">Qualification:</label>
+                    <input type="text" id="editTeacherQualification" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="editTeacherPhone">Phone Number:</label>
+                    <input type="tel" id="editTeacherPhone" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="editTeacherOffice">Office Location:</label>
+                    <input type="text" id="editTeacherOffice" required>
+                </div>
+
+                <div class="flex gap-1">
+                    <button type="submit" class="btn btn-primary">Update Teacher</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeEditModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script defer src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+    <!-- Application Scripts -->
+    <script defer src="../js/utils/init.js"></script>
+    <script defer src="../js/config/firebase-config.js"></script>
+    <script defer src="../js/utils/logger.js"></script>
+    <script defer src="../js/services/auth-service.js"></script>
+    <script defer src="../js/services/admin-service.js"></script>
+    <script defer src="../js/pages/admin-dashboard.js"></script>
+</body>
+</html>

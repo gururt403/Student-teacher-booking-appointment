@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Appointment System</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <nav class="navbar">
+                <div class="logo">
+                    <h1>📚 Student Dashboard</h1>
+                </div>
+                <div class="nav-links">
+                    <span id="studentName" style="color: white; margin-right: 1rem;"></span>
+                    <a href="#" id="logoutBtn">Logout</a>
+                </div>
+            </nav>
+        </header>
+
+        <main style="padding: 2rem;">
+            <div id="alertContainer"></div>
+
+            <!-- Tab Navigation -->
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="search">Search Teachers</button>
+                <button class="tab-btn" data-tab="appointments">My Appointments</button>
+                <button class="tab-btn" data-tab="messages">My Messages</button>
+            </div>
+
+            <!-- Search Teachers Tab -->
+            <div id="searchTab" class="tab-content active">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Search for Teachers</h2>
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="text" id="searchInput" placeholder="Search by name, department, or subject..." 
+                               style="width: 100%;">
+                    </div>
+                    <button class="btn btn-primary" onclick="searchTeachers()">Search</button>
+
+                    <div id="teachersContainer" style="margin-top: 2rem;">
+                        <p class="text-center">Enter a search term to find teachers</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- My Appointments Tab -->
+            <div id="appointmentsTab" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>My Appointments</h2>
+                    </div>
+                    <div class="table-container">
+                        <table id="appointmentsTable">
+                            <thead>
+                                <tr>
+                                    <th>Teacher Name</th>
+                                    <th>Department</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Purpose</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="appointmentsBody">
+                                <tr>
+                                    <td colspan="7" class="text-center">Loading...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- My Messages Tab -->
+            <div id="messagesTab" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Sent Messages</h2>
+                    </div>
+                    <div id="messagesContainer">
+                        <p class="text-center">Loading messages...</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Book Appointment Modal -->
+    <div id="bookModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeBookModal()">&times;</span>
+            <h2>Book Appointment</h2>
+            <div id="teacherInfo" style="background: #f8f9fa; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;"></div>
+            <form id="bookAppointmentForm">
+                <input type="hidden" id="bookTeacherId">
+                
+                <div class="form-group">
+                    <label for="appointmentDate">Appointment Date:</label>
+                    <input type="date" id="appointmentDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="appointmentTime">Appointment Time:</label>
+                    <select id="appointmentTime" required>
+                        <option value="">Select Time</option>
+                        <option value="09:00 AM">09:00 AM</option>
+                        <option value="10:00 AM">10:00 AM</option>
+                        <option value="11:00 AM">11:00 AM</option>
+                        <option value="12:00 PM">12:00 PM</option>
+                        <option value="02:00 PM">02:00 PM</option>
+                        <option value="03:00 PM">03:00 PM</option>
+                        <option value="04:00 PM">04:00 PM</option>
+                        <option value="05:00 PM">05:00 PM</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="appointmentPurpose">Purpose of Appointment:</label>
+                    <textarea id="appointmentPurpose" required rows="4" 
+                              placeholder="Describe the purpose of your appointment"></textarea>
+                </div>
+
+                <div class="flex gap-1">
+                    <button type="submit" class="btn btn-primary">Book Appointment</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeBookModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Send Message Modal -->
+    <div id="messageModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeMessageModal()">&times;</span>
+            <h2>Send Message</h2>
+            <div id="messageTeacherInfo" style="background: #f8f9fa; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;"></div>
+            <form id="sendMessageForm">
+                <input type="hidden" id="messageTeacherId">
+                
+                <div class="form-group">
+                    <label for="messageSubject">Subject:</label>
+                    <input type="text" id="messageSubject" required placeholder="Enter message subject">
+                </div>
+
+                <div class="form-group">
+                    <label for="messageContent">Message:</label>
+                    <textarea id="messageContent" required rows="6" 
+                              placeholder="Enter your message"></textarea>
+                </div>
+
+                <div class="flex gap-1">
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeMessageModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script defer src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+    <!-- Application Scripts -->
+    <script defer src="../js/utils/init.js"></script>
+    <script defer src="../js/config/firebase-config.js"></script>
+    <script defer src="../js/utils/logger.js"></script>
+    <script defer src="../js/services/auth-service.js"></script>
+    <script defer src="../js/services/student-service.js"></script>
+    <script defer src="../js/pages/student-dashboard.js"></script>
+</body>
+</html>
